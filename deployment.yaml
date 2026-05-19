@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: email-assistant
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: email-assistant
+
+  template:
+    metadata:
+      labels:
+        app: email-assistant
+
+    spec:
+      containers:
+        - name: email-assistant
+
+          image: amartyam123/email-assistant:latest
+
+          envFrom:
+            - secretRef:
+                name: email-assistant-secret
+
+          stdin: true
+          tty: true
